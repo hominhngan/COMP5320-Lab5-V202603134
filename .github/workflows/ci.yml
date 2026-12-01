@@ -1,0 +1,27 @@
+# GitHub Actions mirror of .gitlab-ci.yml (the lab targets GitLab; this repo is hosted on GitHub).
+# Initial version: same incomplete stages as the starter, pushed BEFORE any fix to capture a red run.
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container: python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install -r requirements-pinned.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      # TODO(student): run strict mypy on src/
+
+  tests:
+    needs: lint
+    runs-on: ubuntu-latest
+    container: python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install -r requirements-pinned.txt
+      - run: pytest -q --cov=src
+      # TODO(student): enforce coverage of at least 80%
