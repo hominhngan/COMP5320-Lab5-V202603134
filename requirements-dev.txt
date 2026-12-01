@@ -1,0 +1,2 @@
+# Exact versions verified for the Chapter 5 individual lab.
+-r requirements-pinned.txt
