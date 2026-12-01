@@ -1,0 +1,229 @@
+$ pytest -q
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_____________________ test_default_page_returns_first_50 ______________________
+
+    def test_default_page_returns_first_50():
+        response = client.get("/tasks")
+        assert response.status_code == 200
+>       assert ids(response) == list(range(1, 51))
+E       assert [51, 52, 53, 54, 55, 56, ...] == [1, 2, 3, 4, 5, 6, ...]
+E         
+E         At index 0 diff: 51 != 1
+E         Use -v to get more diff
+
+tests\test_tasks.py:19: AssertionError
+______________________ test_second_page_returns_21_to_40 ______________________
+
+    def test_second_page_returns_21_to_40():
+        response = client.get("/tasks?page=2&size=20")
+        assert response.status_code == 200
+>       assert ids(response) == list(range(21, 41))
+E       assert [41, 42, 43, 44, 45, 46, ...] == [21, 22, 23, 24, 25, 26, ...]
+E         
+E         At index 0 diff: 41 != 21
+E         Use -v to get more diff
+
+tests\test_tasks.py:25: AssertionError
+___________________________ test_page_zero_rejected ___________________________
+
+    def test_page_zero_rejected():
+>       response = client.get("/tasks?page=0")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_tasks.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\httpx\_client.py:1053: in get
+    return self.request(
+.venv\Lib\site-packages\starlette\testclient.py:518: in request
+    return super().request(
+.venv\Lib\site-packages\httpx\_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:928: in send
+    raise exc
+.venv\Lib\site-packages\httpx\_client.py:922: in send
+    response.read()
+.venv\Lib\site-packages\httpx\_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+.venv\Lib\site-packages\httpx\_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+.venv\Lib\site-packages\httpx\_client.py:153: in __iter__
+    for chunk in self._stream:
+.venv\Lib\site-packages\starlette\testclient.py:384: in iter_body
+    exit_stack.close()
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py:609: in close
+    self.__exit__(None, None, None)
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py:601: in __exit__
+    raise exc_details[1]
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\contextlib.py:586: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:399: in close_app
+    raise exception
+.venv\Lib\site-packages\anyio\from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\starlette\testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+.venv\Lib\site-packages\starlette\applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+.venv\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+.venv\Lib\site-packages\fastapi\telemetry\_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:2929: in app
+    await route.handle(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:1375: in handle
+    await super().handle(scope, receive, send)
+.venv\Lib\site-packages\starlette\routing.py:289: in handle
+    await self.app(scope, receive, send)
+.venv\Lib\site-packages\fastapi\routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+.venv\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+.venv\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+.venv\Lib\site-packages\fastapi\routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\fastapi\routing.py:784: in app
+    content = await serialize_response(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+field = ModelField(field_info=FieldInfo(annotation=list[Task], required=True), name='Response_list_tasks_tasks_get', mode='serialization', config=None)
+response_content = None, include = None, exclude = None, by_alias = True
+exclude_unset = False, exclude_defaults = False, exclude_none = False
+is_coroutine = False
+endpoint_ctx = {'file': 'C:\\Users\\DELL\\Desktop\\SE\\lab05\\tasks-api\\src\\tasks_api\\app.py', 'line': 22, 'function': 'list_tasks', 'path': 'GET /tasks'}
+dump_json = True
+
+    async def serialize_response(
+        *,
+        field: ModelField | None = None,
+        response_content: Any,
+        include: IncEx | None = None,
+        exclude: IncEx | None = None,
+        by_alias: bool = True,
+        exclude_unset: bool = False,
+        exclude_defaults: bool = False,
+        exclude_none: bool = False,
+        is_coroutine: bool = True,
+        endpoint_ctx: EndpointContext | None = None,
+        dump_json: bool = False,
+    ) -> Any:
+        if field:
+            if is_coroutine:
+                value, errors = field.validate(response_content, {}, loc=("response",))
+            else:
+                value, errors = await run_in_threadpool(
+                    field.validate, response_content, {}, loc=("response",)
+                )
+            if errors:
+                ctx = endpoint_ctx or EndpointContext()
+>               raise ResponseValidationError(
+                    errors=errors,
+                    body=response_content,
+                    endpoint_ctx=ctx,
+                )
+E               fastapi.exceptions.ResponseValidationError: 1 validation error:
+E                 {'type': 'list_type', 'loc': ('response',), 'msg': 'Input should be a valid list', 'input': None}
+E               
+E                 File "C:\Users\DELL\Desktop\SE\lab05\tasks-api\src\tasks_api\app.py", line 22, in list_tasks
+E                   GET /tasks
+
+.venv\Lib\site-packages\fastapi\routing.py:352: ResponseValidationError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\DELL\Desktop\SE\lab05\tasks-api\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_tasks.py::test_default_page_returns_first_50 - assert [51, ...
+FAILED tests/test_tasks.py::test_second_page_returns_21_to_40 - assert [41, 4...
+FAILED tests/test_tasks.py::test_page_zero_rejected - fastapi.exceptions.Resp...
+3 failed, 1 warning in 3.20s
+$ ruff check .
+UP035 `typing.List` is deprecated, use `list` instead
+ --> src\tasks_api\app.py:3:1
+  |
+1 | """Intentionally defective Tasks API starter: repair without weakening checks."""
+2 |
+3 | from typing import List
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+4 |
+5 | from fastapi import FastAPI
+  |
+
+F401 [*] `typing.List` imported but unused
+ --> src\tasks_api\app.py:3:20
+  |
+1 | """Intentionally defective Tasks API starter: repair without weakening checks."""
+2 |
+3 | from typing import List
+  |                    ^^^^
+4 |
+5 | from fastapi import FastAPI
+  |
+help: Remove unused import: `typing.List`
+  |
+2 |
+  - from typing import List
+3 |
+  |
+
+Found 2 errors.
+[*] 1 fixable with `--fix`.
+$ ruff format --check .
+9 files already formatted
+$ mypy src/ --strict
+src\tasks_api\app.py:17: error: Incompatible return value type (got "None", expected "list[Task]")  [return-value]
+Found 1 error in 1 file (checked 3 source files)
+$ bandit -r src/ -ll
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.11.9
+Run started:2026-12-01 09:50:22.839619+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 23
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):

@@ -13,13 +13,14 @@ lint:
   script:
     - ruff check .
     - ruff format --check .
-    # TODO(student): run strict mypy on src/
+    - mypy src/ --strict
 
 tests:
   stage: test
   script:
-    - pytest -q --cov=src
-    # TODO(student): enforce coverage of at least 80%
+    - pytest -q --cov=src --cov-report=term-missing --cov-fail-under=80
 
-# TODO(student): add a job in the security stage using bandit -r src/ -ll.
-# Do not use allow_failure: true for mandatory quality gates.
+security:
+  stage: security
+  script:
+    - bandit -r src/ -ll
