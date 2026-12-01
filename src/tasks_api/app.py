@@ -1,10 +1,14 @@
-"""Intentionally defective Tasks API starter: repair without weakening checks."""
+"""Tasks API: paginated task listing for the Chapter 5 lab."""
 
-from typing import List
+from typing import Annotated
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 
 from .models import Task
+
+DEFAULT_PAGE = 1
+DEFAULT_SIZE = 50
+MAX_SIZE = 100
 
 app = FastAPI(title="Tasks API")
 TASKS: list[Task] = [
@@ -13,13 +17,23 @@ TASKS: list[Task] = [
 
 
 def select_page(items: list[Task], page: int, size: int) -> list[Task]:
-    if page < 1:
-        return None  # Wrong declared return type: strict mypy should reject.
-    start = page * size  # Off by one page: page 1 starts at index 'size'.
+    """Return the 1-based ``page`` of ``items`` holding at most ``size`` entries.
+
+    Pages past the end of ``items`` yield an empty list. Callers must pass
+    ``page >= 1`` and ``size >= 1``; the HTTP layer enforces this with 422.
+    """
+    if page < 1 or size < 1:
+        raise ValueError("page and size must be >= 1")
+    start = (page - 1) * size
     return items[start : start + size]
 
 
 @app.get("/tasks")
-def list_tasks(page: int = 1, size: int = 50) -> list[Task]:
-    # No Query bounds: page=0 and size=101 are not rejected with HTTP 422.
+def list_tasks(
+    page: Annotated[int, Query(ge=1, description="1-based page number")] = DEFAULT_PAGE,
+    size: Annotated[
+        int, Query(ge=1, le=MAX_SIZE, description="Items per page (1-100)")
+    ] = DEFAULT_SIZE,
+) -> list[Task]:
+    """List tasks one page at a time (defaults: page=1, size=50)."""
     return select_page(TASKS, page, size)
